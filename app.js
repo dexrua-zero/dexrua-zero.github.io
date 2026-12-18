@@ -26,38 +26,31 @@ function watch(items,index,activity=0){
  queue=items;at=(index+items.length)%items.length;
  const skill=items[at];
  const skillLink=$('#skillSource');
- skillLink.hidden=!["01", "02", "03", "04", "06", "07", "08", "10", "13", "14", "15", "17", "18", "19", "20", "21", "22", "30", "36", "38", "54", "56", "58", "66"].includes(skill.num);
- if(!skillLink.hidden)skillLink.href='code.html#'+skill.num;
- if(skill.runs){
-  const task=Object.keys(dojo).find(key=>dojo[key].id===skill.id);
-  $('#taskSource').href='code.html#'+task;
- }
+ skillLink.hidden=!skill.num;
+ if(skill.num)skillLink.href='code.html#skill-'+skill.num;
  const detail=$('#skillDetail');
  detail.hidden=!skill.activities;
  const item=skill.activities?skill.activities[activity]:skill;
- const {id,set,runs,attempts,instruction,source,code}=item;
+ const {id,set,runs,attempts,instruction}=item;
  const title=skill.title;
  if(skill.activities){
   const pick=$('#activity');
   $('#matchLabel').textContent=skill.match+' · '+roles[skill.role]+' — ';
   $('#skillNote').textContent=skill.note;
-  detail.classList.toggle('related',skill.related);
+  pick.parentElement.hidden=skill.activities.length<2;
   pick.replaceChildren(...skill.activities.map((a,i)=>new Option(a.title,i)));
   pick.selectedIndex=activity;
   pick.onchange=()=>watch(items,at,pick.selectedIndex);
  }
  $('#caption').textContent=title;
  $('#bench').textContent=set;
- dialog.classList.toggle('hasCode',!!runs);
- $('#program').hidden=!runs;
+ $('#instruction').hidden=!instruction;
+ $('#instruction').textContent=instruction||'';
  $('#trials').hidden=!runs&&!attempts;
  $('#trials label').textContent=attempts?'Recording':'Successful trial';
  const select=$('#trial');
  still(player,'media/'+id+'.jpg','poster');
  if(runs){
-  $('#instruction').textContent=instruction;
-  $('#source').textContent=source;
-  $('#code').textContent=code;
   select.replaceChildren(...runs.map(r=>new Option('Trial '+r.trial,r.id)));
   select.onchange=()=>{
    const run=runs[select.selectedIndex];
@@ -80,7 +73,7 @@ function watch(items,index,activity=0){
  practice.pause();sync();player.play().catch(()=>{});
 }
 $('#close').onclick=()=>dialog.close();
-dialog.onclose=()=>{player.pause();dropFilm(player);player.load();sync()};
+dialog.onclose=()=>{if(dialog.open)return;player.pause();dropFilm(player);player.load();sync()};
 dialog.onclick=e=>{if(e.target===dialog&&e.target.getBoundingClientRect().top>e.clientY)dialog.close()};
 $('#prev').onclick=()=>watch(queue,at-1);
 $('#next').onclick=()=>watch(queue,at+1);
@@ -89,7 +82,7 @@ function card(item,items,live=false){
  const b=document.createElement('button'),src='media/'+item.id;
  b.className='clip';
  b.dataset.set=sets.indexOf(item.set);
- b.innerHTML='<span class="shot">'+(live?'<video loop muted playsinline preload="none" data-image="'+src+'.jpg" data-film="'+src+'.mp4"></video>':'<img loading="lazy" alt="" data-image="'+src+'.jpg">')+'<span class="badge">'+icon(live?'expand':'play')+'</span></span><b>'+item.title+'</b><small>'+item.set+(!live&&item.runs?' · '+item.runs.length+' trials · Code':'')+'</small>';
+ b.innerHTML='<span class="shot">'+(live?'<video loop muted playsinline preload="none" data-image="'+src+'.jpg" data-film="'+src+'.mp4"></video>':'<img loading="lazy" alt="" data-image="'+src+'.jpg">')+'<span class="badge">'+icon(live?'expand':'play')+'</span></span><b>'+item.title+'</b><small>'+item.set+(!live&&item.runs?' · '+item.runs.length+' trials':'')+'</small>';
  setupMedia(b);
  b.onclick=()=>watch(items,items.indexOf(item));
  return b;

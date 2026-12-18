@@ -20,12 +20,16 @@ const matched=Array.from({length:67},(_,n)=>{
 const series=k=>matched.map((r,i)=>[X(i/66),Y(r[k])]);
 const background=grid([0,25,50,75,100],[0,10,20,30,40,50,60,66].map(n=>[n/66,n]),true)+line(series('transition'),orange)+line(series('task'),navy);
 const slider=$('#rank'),matrix=$('#matrix');
-matrix.innerHTML=['RoboUniverse-10K',...sets].map((name,j)=>'<div class="band"><span>'+name+'</span><div class="cells">'+frequencies.map((r,i)=>'<button tabindex="-1" data-rank="'+(i+1)+'" title="'+name+' · '+inventory[i].num+' '+inventory[i].name+' · '+r[j]+' occurrences" style="background:'+(r[j]?'rgba(32,84,122,'+(.26+.74*Math.log1p(r[j])/Math.log1p(j?80:7395))+')':'#edf1f5')+'"></button>').join('')+'</div><span class="fraction"></span></div>').join('');
+matrix.innerHTML=['RoboUniverse-10K',...sets].map((name,j)=>'<div class="band"><span>'+name+'</span><div class="cells">'+frequencies.map((r,i)=>'<button tabindex="-1" data-rank="'+(i+1)+'" title="'+name+' · '+candidates[i].num+' '+candidates[i].name+' · '+r[j]+' occurrences" style="background:'+(r[j]?'rgba(32,84,122,'+(.26+.74*Math.log1p(r[j])/Math.log1p(j?80:7395))+')':'#edf1f5')+'"></button>').join('')+'</div><span class="fraction"></span></div>').join('');
 matrix.onclick=e=>{if(e.target.dataset.rank){slider.value=e.target.dataset.rank;updateCoverage()}};
 function updateCoverage(){
  const n=Number(slider.value),r=matched[n],x=X(n/66);
  $('#amount').textContent=n;
- $('#seeSkill').textContent='View skill '+inventory[n-1].num+' · '+inventory[n-1].name+' →';
+ const candidate=candidates[n-1],skill=inventory.find(s=>s.paper===candidate.num);
+ const link=$('#seeSkill');
+ link.textContent=skill?'View skill '+skill.num+' · '+skill.name+' →':candidate.name+' · Candidate only';
+ if(skill)link.href='#footage';
+ else link.removeAttribute('href');
  $('#taskTotal').textContent=pct(r.task);$('#stepTotal').textContent=pct(r.transition);
  $('#readout').textContent=sum(r.tasks)+' / 167 tasks · '+sum(r.steps)+' / 649 transitions';
  $('#curve').innerHTML=background+line([[x,22],[x,216]],'#7890a2',1.4)+dot(x,Y(r.task),navy)+dot(x,Y(r.transition),orange);
@@ -108,23 +112,29 @@ function trainingSync(){
 const observer=new IntersectionObserver(trainingSync);
 const activityIndex=new Map(trainingLibrary.map(a=>[a.id,a]));
 const roles={S:'Single hand',B:'Cooperative bimanual',H:'Handover',A:'Stabilizer and actuator'};
-const training=inventory.map(s=>{
- const activities=s.clips.map(id=>activityIndex.get(id));
- return {...s,activities,title:s.num+' · '+s.name,match:s.related?'Related motion':'Training'};
-});
+for(const clip of sourceReplays)activityIndex.set(clip.id,clip);
+const training=inventory.map(s=>({
+ ...s,activities:s.clips.map(id=>activityIndex.get(id)||byId[id]),title:s.num+' · '+s.name
+}));
+const archive=$('#archive');
+trainingLibrary.forEach((item,i)=>archive.add(new Option(item.title,i)));
+archive.onchange=()=>{
+ if(archive.value!=='')watch(trainingLibrary,Number(archive.value));
+ archive.value='';
+};
 const jump=$('#skillJump'),typeFilter=$('#matchType'),moreSkills=$('#moreClips');
 jump.add(new Option('Find a skill by number or name',''));
 training.forEach(s=>jump.add(new Option(s.title,s.num)));
 function renderSkills(expanded=false){
- const selected=training.filter(s=>typeFilter.value==='all'||s.related===(typeFilter.value==='related'));
+ const selected=training.filter(s=>typeFilter.value==='all'||s.scope===typeFilter.value);
  const visible=expanded?selected:selected.slice(0,12);
  observer.disconnect();
  all('#videos video').forEach(v=>v.pause());
  wall.replaceChildren(...visible.map((s,index)=>{
   const b=document.createElement('button'),m=s.activities[0];
-  b.dataset.kind=m.kind;
+  b.dataset.kind=m.kind||'benchmark';
   b.dataset.skill=s.num;
-  b.classList.toggle('related',s.related);
+
   b.innerHTML='<span class="shot"><video muted playsinline loop preload="none" data-image="media/'+m.id+'.jpg" data-src="media/'+m.id+'.mp4"></video><span class="sid">'+s.num+'</span><span class="badge">'+icon('play')+'</span></span><b>'+s.name+'</b><small>'+s.match+' · '+m.title+'</small>';
   setupMedia(b);b.onclick=()=>watch(selected,index);
   observer.observe(b);
@@ -138,7 +148,11 @@ function renderSkills(expanded=false){
 }
 jump.onchange=()=>{if(jump.value)watch(training,Number(jump.value)-1);jump.value=''};
 typeFilter.onchange=()=>renderSkills();
-$('#seeSkill').onclick=e=>{e.preventDefault();watch(training,Number(slider.value)-1)};
+$('#seeSkill').onclick=e=>{
+ e.preventDefault();
+ const i=training.findIndex(s=>Number(s.paper)===Number(slider.value));
+ if(i>=0)watch(training,i);
+};
 renderSkills();
 $('#motionTraining').onclick=()=>{running=!running;trainingSync()};
 document.addEventListener('visibilitychange',trainingSync);

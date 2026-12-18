@@ -1,9 +1,297 @@
+const candidates = [
+ {
+  "num": "01",
+  "name": "Object transport"
+ },
+ {
+  "num": "02",
+  "name": "Object pickup"
+ },
+ {
+  "num": "03",
+  "name": "Stable placement and release"
+ },
+ {
+  "num": "04",
+  "name": "Thin-handle grasp"
+ },
+ {
+  "num": "05",
+  "name": "Surface wiping"
+ },
+ {
+  "num": "06",
+  "name": "Hinge closing"
+ },
+ {
+  "num": "07",
+  "name": "Stable stacking"
+ },
+ {
+  "num": "08",
+  "name": "Hinge opening"
+ },
+ {
+  "num": "09",
+  "name": "Lid removal"
+ },
+ {
+  "num": "10",
+  "name": "Press activation"
+ },
+ {
+  "num": "11",
+  "name": "Toppling"
+ },
+ {
+  "num": "12",
+  "name": "Lid closure"
+ },
+ {
+  "num": "13",
+  "name": "Planar pushing"
+ },
+ {
+  "num": "14",
+  "name": "Drawer closing"
+ },
+ {
+  "num": "15",
+  "name": "Mid-air handover"
+ },
+ {
+  "num": "16",
+  "name": "Material pouring"
+ },
+ {
+  "num": "17",
+  "name": "Drawer opening"
+ },
+ {
+  "num": "18",
+  "name": "Granular pouring"
+ },
+ {
+  "num": "19",
+  "name": "Sweeping loose objects"
+ },
+ {
+  "num": "20",
+  "name": "Rotary adjustment"
+ },
+ {
+  "num": "21",
+  "name": "Nested placement"
+ },
+ {
+  "num": "22",
+  "name": "Edge pinch"
+ },
+ {
+  "num": "23",
+  "name": "Hanging"
+ },
+ {
+  "num": "24",
+  "name": "Cooperative transport"
+ },
+ {
+  "num": "25",
+  "name": "Liquid pouring"
+ },
+ {
+  "num": "26",
+  "name": "Cooperative placement"
+ },
+ {
+  "num": "27",
+  "name": "Cooperative lifting"
+ },
+ {
+  "num": "28",
+  "name": "Cable routing"
+ },
+ {
+  "num": "29",
+  "name": "Zipper pulling"
+ },
+ {
+  "num": "30",
+  "name": "Stabilize and manipulate"
+ },
+ {
+  "num": "31",
+  "name": "Thread loosening"
+ },
+ {
+  "num": "32",
+  "name": "Material stirring"
+ },
+ {
+  "num": "33",
+  "name": "Press shaping"
+ },
+ {
+  "num": "34",
+  "name": "Line folding"
+ },
+ {
+  "num": "35",
+  "name": "Material cutting"
+ },
+ {
+  "num": "36",
+  "name": "Tool-mediated pushing"
+ },
+ {
+  "num": "37",
+  "name": "Liquid stirring"
+ },
+ {
+  "num": "38",
+  "name": "Axial insertion"
+ },
+ {
+  "num": "39",
+  "name": "Pivot-assisted flipping"
+ },
+ {
+  "num": "40",
+  "name": "Granular scooping"
+ },
+ {
+  "num": "41",
+  "name": "Cooperative handle grasp"
+ },
+ {
+  "num": "42",
+  "name": "Path drawing"
+ },
+ {
+  "num": "43",
+  "name": "Cloth-edge lifting"
+ },
+ {
+  "num": "44",
+  "name": "Unfolding and flattening"
+ },
+ {
+  "num": "45",
+  "name": "Cable coiling"
+ },
+ {
+  "num": "46",
+  "name": "Granular sieving"
+ },
+ {
+  "num": "47",
+  "name": "Granular stirring"
+ },
+ {
+  "num": "48",
+  "name": "Material scooping"
+ },
+ {
+  "num": "49",
+  "name": "Object rolling"
+ },
+ {
+  "num": "50",
+  "name": "Direct striking"
+ },
+ {
+  "num": "51",
+  "name": "Planar alignment"
+ },
+ {
+  "num": "52",
+  "name": "Tool-mediated pressing"
+ },
+ {
+  "num": "53",
+  "name": "Toss placement"
+ },
+ {
+  "num": "54",
+  "name": "Fixture manipulation"
+ },
+ {
+  "num": "55",
+  "name": "Load-preserving transport"
+ },
+ {
+  "num": "56",
+  "name": "Moving-object interception"
+ },
+ {
+  "num": "57",
+  "name": "Cable weaving"
+ },
+ {
+  "num": "58",
+  "name": "Cooperative folding"
+ },
+ {
+  "num": "59",
+  "name": "Cooperative stacking"
+ },
+ {
+  "num": "60",
+  "name": "Cooperative nesting"
+ },
+ {
+  "num": "61",
+  "name": "Cooperative unfolding"
+ },
+ {
+  "num": "62",
+  "name": "Cooperative edge grasp"
+ },
+ {
+  "num": "63",
+  "name": "Cooperative load-preserving transport"
+ },
+ {
+  "num": "64",
+  "name": "Axial extraction"
+ },
+ {
+  "num": "65",
+  "name": "Cooperative alignment"
+ },
+ {
+  "num": "66",
+  "name": "Tool-mediated striking"
+ }
+];
+const sourceReplays = [
+ {
+  "id": "trace12",
+  "title": "Sweep blocks into a dustpan",
+  "set": "Source replay",
+  "kind": "replay"
+ },
+ {
+  "id": "trace13",
+  "title": "Intercept a moving block",
+  "set": "Source replay",
+  "kind": "replay"
+ },
+ {
+  "id": "trace14",
+  "title": "Fold a towel",
+  "set": "Source replay",
+  "kind": "replay"
+ }
+];
 const inventory = [
  {
   "num": "01",
+  "paper": "01",
   "name": "Object transport",
   "role": "S",
-  "related": false,
+  "scope": "source",
+  "match": "Training",
   "note": "The hand carries a grasped object to a new position.",
   "clips": [
    "practice/bcb62ef6e7bd37a0b1",
@@ -17,9 +305,11 @@ const inventory = [
  },
  {
   "num": "02",
+  "paper": "02",
   "name": "Object pickup",
   "role": "S",
-  "related": false,
+  "scope": "source",
+  "match": "Training",
   "note": "Watch the fingers close and lift the object clear of its support.",
   "clips": [
    "tiny13_ball_10_L",
@@ -33,9 +323,11 @@ const inventory = [
  },
  {
   "num": "03",
+  "paper": "03",
   "name": "Stable placement and release",
   "role": "S",
-  "related": false,
+  "scope": "source",
+  "match": "Training",
   "note": "Watch the fingers open once the destination supports the object.",
   "clips": [
    "practice/dc1030229e4e223c1c",
@@ -47,9 +339,11 @@ const inventory = [
  },
  {
   "num": "04",
+  "paper": "04",
   "name": "Thin-handle grasp",
   "role": "S",
-  "related": false,
+  "scope": "source",
+  "match": "Training",
   "note": "The fingers wrap around a narrow tool handle and control its angle.",
   "clips": [
    "practice/f769cccd92836a80e4",
@@ -60,61 +354,47 @@ const inventory = [
  },
  {
   "num": "05",
-  "name": "Surface wiping",
-  "role": "S",
-  "related": true,
-  "note": "A box slides along the surface. Wiping adds sustained contact with a cleaning pad.",
-  "clips": [
-   "practice/8bba60b1e80c142751",
-   "practice/29b71ab1a8fbe05758"
-  ]
- },
- {
-  "num": "06",
+  "paper": "06",
   "name": "Hinge closing",
   "role": "S",
-  "related": false,
+  "scope": "source",
+  "match": "Training",
   "note": "The hand guides a panel back along its hinge.",
   "clips": [
    "hinge_close_source"
   ]
  },
  {
-  "num": "07",
+  "num": "06",
+  "paper": "07",
   "name": "Stable stacking",
   "role": "S",
-  "related": true,
-  "note": "Setting a tile into a matching seat illustrates alignment before release. Stacking also requires balancing on another object.",
+  "scope": "source",
+  "match": "Benchmark replay",
+  "note": "Balance one block on another and release it.",
   "clips": [
-   "practice/037462cf2ef02082b7",
-   "practice/d4c2e38087ed960243"
+   "stack_blocks"
   ]
  },
  {
-  "num": "08",
+  "num": "07",
+  "paper": "08",
   "name": "Hinge opening",
   "role": "S",
-  "related": false,
+  "scope": "source",
+  "match": "Training",
   "note": "The hand keeps contact as the panel swings outward.",
   "clips": [
    "hinge_open_source"
   ]
  },
  {
-  "num": "09",
-  "name": "Lid removal",
-  "role": "S",
-  "related": true,
-  "note": "Holding a bottle steady provides the support needed to remove a lid.",
-  "clips": [
-   "practice/5aeb52fd69982bfb06"
-  ]
- },
- {
-  "num": "10",
+  "num": "08",
+  "paper": "10",
   "name": "Press activation",
   "role": "S",
-  "related": false,
+  "scope": "source",
+  "match": "Training",
   "note": "A fingertip moves a key through its activation stroke.",
   "clips": [
    "practice/9c0e8a0cee7b32c21d",
@@ -124,30 +404,12 @@ const inventory = [
   ]
  },
  {
-  "num": "11",
-  "name": "Toppling",
-  "role": "S",
-  "related": true,
-  "note": "Pushing a box shows how to apply lateral force. Toppling requires enough torque to tip it over.",
-  "clips": [
-   "practice/29b71ab1a8fbe05758"
-  ]
- },
- {
-  "num": "12",
-  "name": "Lid closure",
-  "role": "S",
-  "related": true,
-  "note": "Stabilizing the bottle keeps its opening in place for a lid.",
-  "clips": [
-   "practice/5aeb52fd69982bfb06"
-  ]
- },
- {
-  "num": "13",
+  "num": "09",
+  "paper": "13",
   "name": "Planar pushing",
   "role": "S",
-  "related": false,
+  "scope": "source",
+  "match": "Training",
   "note": "The hand moves an object across its support by pushing.",
   "clips": [
    "practice/29b71ab1a8fbe05758",
@@ -156,21 +418,25 @@ const inventory = [
   ]
  },
  {
-  "num": "14",
+  "num": "10",
+  "paper": "14",
   "name": "Drawer closing",
   "role": "S",
-  "related": false,
+  "scope": "source",
+  "match": "Training",
   "note": "The hand pushes the drawer inward along its rails.",
   "clips": [
    "drawer_close_source"
   ]
  },
  {
-  "num": "15",
+  "num": "11",
+  "paper": "15",
   "name": "Mid-air handover",
   "role": "H",
-  "related": false,
-  "note": "Watch how the receiving hand takes the load from the other hand.",
+  "scope": "source",
+  "match": "Training",
+  "note": "The hands practice passing an object in mid-air. Select a recording to see its outcome.",
   "clips": [
    "practice/aa8ad6bc66b6321a69",
    "practice/3b0b67a8ae2ad33dd9",
@@ -178,54 +444,48 @@ const inventory = [
   ]
  },
  {
-  "num": "16",
-  "name": "Material pouring",
-  "role": "S",
-  "related": false,
-  "note": "The hand tilts a container to direct its contents toward a target.",
-  "clips": [
-   "practice/84e331f04cfb34875f",
-   "practice/85d414122a60a08cef",
-   "practice/ab1085601b87c9643b"
-  ]
- },
- {
-  "num": "17",
+  "num": "12",
+  "paper": "17",
   "name": "Drawer opening",
   "role": "S",
-  "related": false,
+  "scope": "source",
+  "match": "Training",
   "note": "The hand pulls the drawer outward along its rails.",
   "clips": [
    "drawer_open_source"
   ]
  },
  {
-  "num": "18",
+  "num": "13",
+  "paper": "18",
   "name": "Granular pouring",
   "role": "S",
-  "related": true,
-  "note": "The bottle tilt illustrates how to aim a pour. The recording does not establish granular flow.",
+  "scope": "conditional",
+  "match": "Benchmark replay",
+  "note": "The replay shows balls falling into a vase. Source setup — The vessel tips around a pivot to pour beads.",
   "clips": [
-   "practice/85d414122a60a08cef",
-   "practice/ab1085601b87c9643b"
+   "pour_balls_into_vase"
   ]
  },
  {
-  "num": "19",
+  "num": "14",
+  "paper": "19",
   "name": "Sweeping loose objects",
   "role": "S",
-  "related": true,
-  "note": "A lateral push shows the stroke used to gather loose objects into a group.",
+  "scope": "conditional",
+  "match": "Source replay",
+  "note": "This reconstruction shows the block trajectories. Source setup — The tool is fixed to the hand. The evaluation checks contact with loose pieces.",
   "clips": [
-   "practice/3c6238c51058cb4d9b",
-   "practice/8bba60b1e80c142751"
+   "trace12"
   ]
  },
  {
-  "num": "20",
+  "num": "15",
+  "paper": "20",
   "name": "Rotary adjustment",
   "role": "S",
-  "related": false,
+  "scope": "source",
+  "match": "Training",
   "note": "The hand rotates a control around a fixed axis.",
   "clips": [
    "knob_source",
@@ -233,201 +493,61 @@ const inventory = [
   ]
  },
  {
-  "num": "21",
+  "num": "16",
+  "paper": "21",
   "name": "Nested placement",
   "role": "S",
-  "related": true,
-  "note": "Fitting a part inside a boundary illustrates clearance and alignment for nesting.",
+  "scope": "source",
+  "match": "Benchmark replay",
+  "note": "Lower one bowl into another and release it.",
   "clips": [
-   "practice/037462cf2ef02082b7",
-   "practice/0b52209e2a1e1758e4"
+   "stack_bowls"
   ]
  },
  {
-  "num": "22",
+  "num": "17",
+  "paper": "22",
   "name": "Edge pinch",
   "role": "S",
-  "related": true,
-  "note": "Finger opposition on a small target illustrates the closing motion of an edge pinch.",
+  "scope": "source",
+  "match": "Benchmark replay",
+  "note": "Watch the grasp at the rim before the bowl lifts.",
   "clips": [
-   "practice/4b541b83818f191d36",
-   "tiny13_ball_10_L",
-   "tiny13_ball_08_R"
+   "stack_bowls"
   ]
  },
  {
-  "num": "23",
-  "name": "Hanging",
-  "role": "S",
-  "related": true,
-  "note": "The narrow tool provides an example of orienting a held part before engaging a hook.",
-  "clips": [
-   "practice/aa8ad6bc66b6321a69"
-  ]
- },
- {
-  "num": "24",
-  "name": "Cooperative transport",
-  "role": "B",
-  "related": false,
-  "note": "Two hands coordinate their motion to carry a shared object.",
-  "clips": [
-   "practice/6599b5a9dc387cef46",
-   "practice/ebc3d9bc6ce9439c0d",
-   "practice/fb26e569f1c9e42661",
-   "practice/4c336a81fcd9b1fde1"
-  ]
- },
- {
-  "num": "25",
-  "name": "Liquid pouring",
-  "role": "S",
-  "related": true,
-  "note": "The bottle angle shows how the hand aims a pour. Liquid flow is outside this demonstration.",
-  "clips": [
-   "practice/84e331f04cfb34875f",
-   "practice/ab1085601b87c9643b",
-   "practice/85d414122a60a08cef"
-  ]
- },
- {
-  "num": "26",
-  "name": "Cooperative placement",
-  "role": "B",
-  "related": true,
-  "note": "A shared load illustrates the support both hands must maintain while lowering an object.",
-  "clips": [
-   "practice/f3e67da09ce7bdb35f",
-   "practice/29a121a861bc85d83a",
-   "practice/0b234bbe97c6262d93"
-  ]
- },
- {
-  "num": "27",
-  "name": "Cooperative lifting",
-  "role": "B",
-  "related": false,
-  "note": "Two hands support a load as it leaves the table.",
-  "clips": [
-   "practice/4c336a81fcd9b1fde1",
-   "practice/f3e67da09ce7bdb35f",
-   "practice/29a121a861bc85d83a",
-   "practice/0b234bbe97c6262d93"
-  ]
- },
- {
-  "num": "28",
-  "name": "Cable routing",
-  "role": "S",
-  "related": true,
-  "note": "Guiding a rigid tip into an opening illustrates local alignment when routing a flexible cable.",
-  "clips": [
-   "practice/0b52209e2a1e1758e4",
-   "practice/1ec78fba74616b5cb3"
-  ]
- },
- {
-  "num": "29",
-  "name": "Zipper pulling",
-  "role": "S",
-  "related": true,
-  "note": "The carriage follows a constrained track, like the slider on a zipper.",
-  "clips": [
-   "slider_source"
-  ]
- },
- {
-  "num": "30",
+  "num": "18",
+  "paper": "30",
   "name": "Stabilize and manipulate",
   "role": "A",
-  "related": false,
-  "note": "One hand steadies the object while the other acts on it.",
+  "scope": "conditional",
+  "match": "Benchmark replay",
+  "note": "One hand holds the receiver while the other positions the tube. Source setup — The cup and peg setup uses simulator poses.",
   "clips": [
-   "practice/6c20127b4881118131",
-   "practice/5aeb52fd69982bfb06"
+   "insert_tubes"
   ]
  },
  {
-  "num": "31",
-  "name": "Thread loosening",
-  "role": "S",
-  "related": true,
-  "note": "Turning a fixed control illustrates wrist rotation. Loosening a thread also requires axial travel.",
-  "clips": [
-   "knob_source",
-   "practice/24e0f1c629846ad3ed"
-  ]
- },
- {
-  "num": "32",
-  "name": "Material stirring",
-  "role": "S",
-  "related": true,
-  "note": "The spoon demonstrates utensil orientation for stirring. The circular stroke is a separate motion.",
-  "clips": [
-   "practice/db7a9cd7d97d302281",
-   "practice/f769cccd92836a80e4"
-  ]
- },
- {
-  "num": "33",
-  "name": "Press shaping",
-  "role": "S",
-  "related": true,
-  "note": "Pressing against resistance illustrates the force direction used to shape a soft material.",
-  "clips": [
-   "practice/8624115f2d7455ce9e",
-   "practice/4b541b83818f191d36"
-  ]
- },
- {
-  "num": "34",
-  "name": "Line folding",
-  "role": "S",
-  "related": true,
-  "note": "Closing a hinged panel illustrates rotation about a fold line on a rigid object.",
-  "clips": [
-   "hinge_close_source"
-  ]
- },
- {
-  "num": "35",
-  "name": "Material cutting",
-  "role": "S",
-  "related": true,
-  "note": "Squeezing a spring mechanism illustrates the closing action of a cutting tool.",
-  "clips": [
-   "practice/3c5eec71135efd8b39",
-   "practice/4b541b83818f191d36"
-  ]
- },
- {
-  "num": "36",
+  "num": "19",
+  "paper": "36",
   "name": "Tool-mediated pushing",
   "role": "S",
-  "related": true,
-  "note": "The plunger shows how the hand can transmit force through a tool to a surface.",
+  "scope": "conditional",
+  "match": "Benchmark replay",
+  "note": "The set square pushes blocks into a row. Source setup — The implement starts attached to the hand.",
   "clips": [
-   "practice/c1be67244eb80fbbcb"
+   "align_blocks"
   ]
  },
  {
-  "num": "37",
-  "name": "Liquid stirring",
-  "role": "S",
-  "related": true,
-  "note": "The ladle demonstrates vessel access and tool orientation for stirring liquids.",
-  "clips": [
-   "practice/f769cccd92836a80e4",
-   "practice/db7a9cd7d97d302281"
-  ]
- },
- {
-  "num": "38",
+  "num": "20",
+  "paper": "38",
   "name": "Axial insertion",
   "role": "S",
-  "related": false,
-  "note": "The hand aligns the peg with the socket and advances along its axis.",
+  "scope": "conditional",
+  "match": "Training",
+  "note": "The hand aligns the peg with the socket and advances along its axis. Source setup — Insertion starts from a prepared grasp or stabilized fixture.",
   "clips": [
    "practice/0b52209e2a1e1758e4",
    "practice/d4c2e38087ed960243",
@@ -435,314 +555,52 @@ const inventory = [
   ]
  },
  {
-  "num": "39",
-  "name": "Pivot-assisted flipping",
-  "role": "S",
-  "related": true,
-  "note": "Hinge rotation illustrates a fixed pivot. Flipping uses a temporary point of support.",
-  "clips": [
-   "hinge_open_source",
-   "practice/9832ab0bd4c5edd9fe"
-  ]
- },
- {
-  "num": "40",
-  "name": "Granular scooping",
-  "role": "S",
-  "related": true,
-  "note": "The scoop trajectory illustrates entry and lift. The recording does not establish the material type.",
-  "clips": [
-   "practice/65b91f41e6de70a64a",
-   "practice/f769cccd92836a80e4"
-  ]
- },
- {
-  "num": "41",
-  "name": "Cooperative handle grasp",
-  "role": "B",
-  "related": true,
-  "note": "The shared yoke illustrates how the hands can distribute a load across two grasp points.",
-  "clips": [
-   "practice/4c336a81fcd9b1fde1",
-   "practice/ebc3d9bc6ce9439c0d"
-  ]
- },
- {
-  "num": "42",
-  "name": "Path drawing",
-  "role": "S",
-  "related": true,
-  "note": "A straight rail constrains the path. Drawing requires the hand to maintain that path independently.",
-  "clips": [
-   "slider_source"
-  ]
- },
- {
-  "num": "43",
-  "name": "Cloth-edge lifting",
-  "role": "S",
-  "related": true,
-  "note": "A small pinch illustrates how the fingers could acquire a fabric edge before lifting.",
-  "clips": [
-   "practice/4b541b83818f191d36",
-   "tiny13_ball_10_L"
-  ]
- },
- {
-  "num": "44",
-  "name": "Unfolding and flattening",
-  "role": "S",
-  "related": true,
-  "note": "Opening a panel shows the change in angle involved in unfolding. Fabric also needs flattening.",
-  "clips": [
-   "hinge_open_source",
-   "practice/8bba60b1e80c142751"
-  ]
- },
- {
-  "num": "45",
-  "name": "Cable coiling",
-  "role": "S",
-  "related": true,
-  "note": "Rotation around a fixed axis illustrates one part of winding a cable.",
-  "clips": [
-   "practice/24e0f1c629846ad3ed",
-   "knob_source"
-  ]
- },
- {
-  "num": "46",
-  "name": "Granular sieving",
-  "role": "S",
-  "related": true,
-  "note": "The scoop shows how to support material in a tool before adding a sieving motion.",
-  "clips": [
-   "practice/65b91f41e6de70a64a"
-  ]
- },
- {
-  "num": "47",
-  "name": "Granular stirring",
-  "role": "S",
-  "related": true,
-  "note": "Guiding a scoop through a vessel illustrates tool control for mixing loose material.",
-  "clips": [
-   "practice/f769cccd92836a80e4",
-   "practice/65b91f41e6de70a64a"
-  ]
- },
- {
-  "num": "48",
-  "name": "Material scooping",
-  "role": "S",
-  "related": false,
-  "note": "The hand guides the scoop into the vessel and lifts it out.",
-  "clips": [
-   "practice/f769cccd92836a80e4",
-   "practice/65b91f41e6de70a64a"
-  ]
- },
- {
-  "num": "49",
-  "name": "Object rolling",
-  "role": "S",
-  "related": true,
-  "note": "Moving a ball illustrates the contact geometry. These clips do not measure rolling without slip.",
-  "clips": [
-   "practice/d352273060c6c2de3b",
-   "practice/34d20c8975db43b23b"
-  ]
- },
- {
-  "num": "50",
-  "name": "Direct striking",
-  "role": "S",
-  "related": true,
-  "note": "A fingertip tap illustrates direct contact. The key task measures a press, not impact force.",
-  "clips": [
-   "practice/ba86879b929cd03bc2",
-   "practice/9c0e8a0cee7b32c21d"
-  ]
- },
- {
-  "num": "51",
-  "name": "Planar alignment",
-  "role": "S",
-  "related": false,
-  "note": "The hand adjusts an object’s position and angle in the plane.",
-  "clips": [
-   "practice/037462cf2ef02082b7",
-   "practice/9832ab0bd4c5edd9fe",
-   "practice/3c6238c51058cb4d9b",
-   "practice/a3287495fc9130f843"
-  ]
- },
- {
-  "num": "52",
-  "name": "Tool-mediated pressing",
-  "role": "S",
-  "related": false,
-  "note": "The hand applies pressure through a plunger.",
-  "clips": [
-   "practice/c1be67244eb80fbbcb"
-  ]
- },
- {
-  "num": "53",
-  "name": "Toss placement",
-  "role": "S",
-  "related": true,
-  "note": "Releasing an object at a target illustrates timing. Tossing also requires a free-flight phase.",
-  "clips": [
-   "practice/34d20c8975db43b23b",
-   "practice/2fe2e139e81bd7283d"
-  ]
- },
- {
-  "num": "54",
+  "num": "21",
+  "paper": "54",
   "name": "Fixture manipulation",
   "role": "S",
-  "related": false,
-  "note": "The hand moves a fixture within the limits of its joint.",
+  "scope": "conditional",
+  "match": "Training",
+  "note": "The fingers apply opposing forces to a spring fixture. Source setup — The source controller squeezes a fixture.",
   "clips": [
-   "practice/24e0f1c629846ad3ed",
-   "slider_source",
-   "practice/307da10ecb0b1dea4c",
-   "knob_source"
+   "practice/4b541b83818f191d36",
+   "practice/3c5eec71135efd8b39"
   ]
  },
  {
-  "num": "55",
-  "name": "Load-preserving transport",
-  "role": "S",
-  "related": false,
-  "note": "The hand carries a loaded container while keeping it upright.",
-  "clips": [
-   "practice/967aa17a29a2be4250",
-   "practice/0b234bbe97c6262d93"
-  ]
- },
- {
-  "num": "56",
+  "num": "22",
+  "paper": "56",
   "name": "Moving-object interception",
   "role": "S",
-  "related": true,
-  "note": "A hand receiving an approaching object illustrates timing during interception.",
+  "scope": "source",
+  "match": "Source replay",
+  "note": "The hand tracks a moving block on the conveyor and lifts it.",
   "clips": [
-   "practice/aa8ad6bc66b6321a69",
-   "practice/d352273060c6c2de3b"
+   "trace13"
   ]
  },
  {
-  "num": "57",
-  "name": "Cable weaving",
-  "role": "S",
-  "related": true,
-  "note": "Aligning a tip with an opening illustrates one threading step. Weaving repeats it with a flexible cable.",
-  "clips": [
-   "practice/1ec78fba74616b5cb3",
-   "practice/0b52209e2a1e1758e4"
-  ]
- },
- {
-  "num": "58",
+  "num": "23",
+  "paper": "58",
   "name": "Cooperative folding",
   "role": "B",
-  "related": true,
-  "note": "Moving a screen together illustrates two-handed control of a shared edge. The screen stays rigid.",
+  "scope": "conditional",
+  "match": "Source replay",
+  "note": "The hands bring the towel corners together. Source setup — The towel has known corners. The source setup disables robot-to-robot collisions.",
   "clips": [
-   "practice/6599b5a9dc387cef46"
+   "trace14"
   ]
  },
  {
-  "num": "59",
-  "name": "Cooperative stacking",
-  "role": "B",
-  "related": true,
-  "note": "Shared box transport illustrates coordinated positioning before stacking.",
-  "clips": [
-   "practice/f3e67da09ce7bdb35f",
-   "practice/ebc3d9bc6ce9439c0d"
-  ]
- },
- {
-  "num": "60",
-  "name": "Cooperative nesting",
-  "role": "B",
-  "related": true,
-  "note": "Supporting a bowl illustrates how to stabilize a container during nesting.",
-  "clips": [
-   "practice/0b234bbe97c6262d93",
-   "practice/6c20127b4881118131"
-  ]
- },
- {
-  "num": "61",
-  "name": "Cooperative unfolding",
-  "role": "B",
-  "related": true,
-  "note": "Two hands control the same object. Unfolding also requires changing its shape.",
-  "clips": [
-   "practice/6599b5a9dc387cef46",
-   "practice/fb26e569f1c9e42661"
-  ]
- },
- {
-  "num": "62",
-  "name": "Cooperative edge grasp",
-  "role": "B",
-  "related": true,
-  "note": "The hands support opposite sides of a rigid object, a reference for grasping both edges.",
-  "clips": [
-   "practice/6599b5a9dc387cef46",
-   "practice/29a121a861bc85d83a"
-  ]
- },
- {
-  "num": "63",
-  "name": "Cooperative load-preserving transport",
-  "role": "B",
-  "related": false,
-  "note": "Both hands keep a shared load supported as it moves.",
-  "clips": [
-   "practice/ebc3d9bc6ce9439c0d",
-   "practice/4c336a81fcd9b1fde1",
-   "practice/f3e67da09ce7bdb35f",
-   "practice/29a121a861bc85d83a",
-   "practice/0b234bbe97c6262d93"
-  ]
- },
- {
-  "num": "64",
-  "name": "Axial extraction",
-  "role": "S",
-  "related": true,
-  "note": "Insertion shows the same axis that guides extraction in the reverse direction.",
-  "clips": [
-   "practice/0b52209e2a1e1758e4",
-   "practice/1ec78fba74616b5cb3"
-  ]
- },
- {
-  "num": "65",
-  "name": "Cooperative alignment",
-  "role": "B",
-  "related": true,
-  "note": "Shared transport illustrates how two hands maintain relative orientation during alignment.",
-  "clips": [
-   "practice/6599b5a9dc387cef46",
-   "practice/ebc3d9bc6ce9439c0d",
-   "practice/fb26e569f1c9e42661"
-  ]
- },
- {
-  "num": "66",
+  "num": "24",
+  "paper": "66",
   "name": "Tool-mediated striking",
   "role": "S",
-  "related": false,
-  "note": "The hand controls a mallet by its handle and directs the striking end toward a target.",
+  "scope": "conditional",
+  "match": "Benchmark replay",
+  "note": "The tool strikes a xylophone key. Source setup — The source setup uses an attached tool.",
   "clips": [
-   "practice/8a67573d07f3204bb0"
+   "play_Xylophone"
   ]
  }
 ];

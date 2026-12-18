@@ -1,17 +1,12 @@
 const byId=id=>document.getElementById(id);
-const choices=[
- ...sources.skills.filter(s=>s.implementations.length).map(s=>({
-  key:s.id,title:s.id+' · '+s.name,detail:s.condition||'Source motion matched to the paper specification.',
-  files:s.implementations.map(k=>[k+' · '+sources.bundles[k].name,sources.bundles[k].entry])
- })),
- ...Object.entries(sources.tasks).map(([key,t])=>({
-  key,title:'RoboDojo · '+t.name,detail:'Trial '+t.trial+' · The highlighted line starts the excerpt shown with the replay.',
-  files:[[t.entry.split('/').pop(),t.entry]],line:t.line
- }))
-];
+const choices=sources.skills.map(s=>({
+ key:'skill-'+s.id,paper:s.paper_id,title:s.id+' · '+s.name,
+ detail:s.condition||'The archived controller implements the corresponding source motion.',
+ files:s.implementations.map(k=>[k+' · '+sources.bundles[k].name,sources.bundles[k].entry])
+}));
 const entry=byId('entry'),list=byId('files'),pre=byId('listing');
 function read(){
- const current=choices.find(x=>x.key===location.hash.slice(1))||choices[0];
+ const current=choices.find(x=>x.key===location.hash.slice(1)||x.paper===location.hash.slice(1))||choices[0];
  byId('heading').textContent=current.title;
  byId('scope').textContent=current.detail;
  for(const a of list.children)a.toggleAttribute('aria-current',a.hash==='#'+current.key);
@@ -22,10 +17,9 @@ function read(){
    const span=document.createElement('span');
    span.textContent=line||' ';
    span.dataset.line=i+1;
-   if(i+1===current.line)span.className='focus';
    return span;
   }));
-  pre.scrollTop=Math.max(0,((current.line||1)-4)*parseFloat(getComputedStyle(pre).lineHeight));
+  pre.scrollTop=0;
   pre.scrollLeft=0;
  };
  entry.onchange();

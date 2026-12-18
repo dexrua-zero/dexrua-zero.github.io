@@ -16,7 +16,7 @@
 <script src="inventory.js" defer></script>
 <script src="atlas.js" defer></script>
 
-<style>.actions{flex-wrap:wrap}#skillSource,#taskSource{display:inline-block;text-decoration:underline;color:var(--teal);margin:0 0 8px}#skillSource[hidden]{display:none}@media(max-width:490px){.actions svg{display:none}.actions a{padding:6px 9px}}</style></head>
+<style>.actions{flex-wrap:wrap}#skillSource{display:inline-block;text-decoration:underline;color:var(--teal);margin:0 0 8px}#skillSource[hidden]{display:none}@media(max-width:490px){.actions svg{display:none}.actions a{padding:6px 9px}}#instruction{margin:8px 0;font-size:1rem}#seeSkill:not([href]){color:var(--gray);text-decoration:none;cursor:default}.under{flex-wrap:wrap;gap:10px}.under label{max-width:100%}</style></head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></symbol>
@@ -54,7 +54,7 @@
 </div>
 <section id="results">
 <h2><em>Zero-shot</em> results</h2>
-<p class="lead">The original study evaluates 24 frozen skills across four benchmarks. On Dex-LIBERO-90, it completes <b>70.0%</b> of trials, compared with <b>6.7%</b> for one-shot code generation under matched conditions.</p>
+<p class="lead">The paper reports results across four benchmarks. On Dex-LIBERO-90, the system completes <b>70.0%</b> of trials, compared with <b>6.7%</b> for one-shot code generation under matched conditions.</p>
 <div class="tablewrap">
 <table>
 <thead><tr><th>Benchmark</th><th>Tasks</th><th>Skills</th><th>Successes / trials</th><th>Success rate</th></tr></thead>
@@ -63,14 +63,14 @@
 <tr><th>RoboCasa GR-1</th><td>24</td><td>4</td><td>345 / 480</td><td style="--v:71.9%">71.9%</td></tr>
 <tr><th>DexJoCo-XHand, single-hand</th><td>6</td><td>8*</td><td>37 / 60</td><td style="--v:61.7%">61.7%</td></tr>
 <tr><th>DexJoCo-XHand, bimanual</th><td>5</td><td>8*</td><td>31 / 50</td><td style="--v:62%">62.0%</td></tr>
-<tr class="latest"><th>Dex-RoboDojo <small>Left &amp; right XHand</small></th><td>42</td><td>15</td><td>197 / 420</td><td style="--v:46.9%">46.9%</td></tr>
+<tr ><th>Dex-RoboDojo <small>Left &amp; right XHand</small></th><td>42</td><td>15</td><td>197 / 420</td><td style="--v:46.9%">46.9%</td></tr>
 </tbody></table>
 </div>
-<p class="note">* The eight DexJoCo-XHand skills are counted across both hand settings. The Dex-RoboDojo row shows the December 17, 2026 evaluation with one left and one right XHand. The paper reports 176/420 (41.9%) with 11 skills.</p>
+<p class="note">* The eight DexJoCo-XHand skills are counted across both hand settings. The Dex-RoboDojo row shows the December 17, 2026 evaluation with one left and one right XHand and task-specific programs. The paper reports 176/420 (41.9%) with 11 skills.</p>
 </section>
 <section id="simulation">
 <h2>Benchmark videos</h2>
-<p class="lead">Choose a benchmark to explore its tasks. Open a Dex-RoboDojo video to switch between successful trials and read the corresponding Python code.</p>
+<p class="lead">Choose a benchmark and open a task to watch its replay. When several successful trials are available, use the selector to compare them.</p>
 <div id="filters" role="group" aria-label="Filter videos by benchmark"></div>
 <p id="galleryInfo" aria-live="polite"></p>
 <div id="gallery"></div>
@@ -80,15 +80,15 @@
 <h2>Method</h2>
 <p class="lead">What do opening a microwave and opening a cupboard have in common? In both cases, the hand must keep contact with a handle while following the arc of a hinge. DexRUA-Zero learns a program for that motion once and reuses it across objects and robots.</p>
 <div class="steps">
-<article><h3>Discover shared skills</h3><p>From 10,224 instructions, an agent identifies 66 distinct physical transitions by comparing what must change in the scene.</p></article>
-<article><h3>Compile in simulation</h3><p>The agent tests how the fingers should contact each object, revises the motion, and turns 24 common skills into reusable programs.</p></article>
+<article><h3>Identify candidate motions</h3><p>From 10,224 instructions, an agent identifies candidate motions by comparing what must change in the scene.</p></article>
+<article><h3>Compile in simulation</h3><p>The agent tests how the fingers should contact each object, revises the motion, and saves the resulting programs.</p></article>
 <article><h3>Compose for a new task</h3><p>A vision-language agent selects and sequences frozen programs. Contact HAL maps the contact points to the robot’s hand.</p></article>
 </div>
 <a href="media/method.png" target="_blank" rel="noopener" aria-label="Open full-resolution method diagram"><img class="method" loading="lazy" src="media/method.png" alt="The agent groups tasks by physical transitions, tests contact strategies on simulation assets, and composes the resulting programs for XHand, GR-1 and dual-arm robots."></a>
 </section>
 <section id="discovery">
-<h2>From 10,224 instructions to 66 skill specifications</h2>
-<p class="lead">Across RoboUniverse-10K, the agent identified 26,528 physical transitions. The first 5,000 instructions revealed an average of 63.3 skill specifications. The next 5,224 added just 2.7 more.</p>
+<h2>Discovering candidate motions</h2>
+<p class="lead">Across RoboUniverse-10K, the agent identified 26,528 physical transitions and grouped them into 66 candidate specifications. The first 5,000 instructions revealed an average of 63.3 candidates. The next 5,224 added just 2.7 more.</p>
 <div class="plots">
 <article><h3>Skill discovery</h3>
 <p class="legend"><i></i>Mean across three orderings <i class="light"></i>Individual runs</p>
@@ -100,11 +100,11 @@
 <p class="axis">Specifications ranked by source frequency</p></article>
 </div>
 <div class="budget">
-<label for="rank">Top <b id="amount">66</b> of 66</label>
+<label for="rank">Top <b id="amount">66</b> of 66 candidates</label>
 <input id="rank" type="range" min="1" max="66" value="66">
 <div class="summary"><b id="taskTotal"></b> tasks <b id="stepTotal"></b> transitions</div>
 </div>
-<div class="matrixhead"><h3>Where the skills recur</h3><span id="readout"></span></div>
+<div class="matrixhead"><h3>Where candidate motions recur</h3><span id="readout"></span></div>
 <div id="matrix"></div>
 <a id="seeSkill" href="#footage"></a>
 <p class="note">Each column represents one specification. Darker cells indicate more occurrences. Select a column or drag the slider to change the number included. A task counts as covered when every step matches a specification.</p>
@@ -112,13 +112,13 @@
 </section>
 <section id="skills">
 <h2>Training in simulation</h2>
-<p class="lead">Browse 1,697 recordings by skill and explore the objects used in simulation. The <a href="code.html" style="color:var(--teal);text-decoration:underline">code index</a> links 24 of the 66 specifications to archived programs.</p>
+<p class="lead">Explore <b>24 skills</b> and the objects used in simulation. Each skill links to its implementation in the <a href="code.html" style="color:var(--teal);text-decoration:underline">code index</a>.</p>
 <div class="row sub" id="footage"><h3>Skill training</h3><a class="btn" href="#assetCollection">3D assets ↓</a></div>
-<p class="skillIntro">Explore the 66 specifications in the paper’s appendix. <b>Training</b> shows practice of the named motion. <em>Related motion</em> shows a shared action on a different task. A recording can appear under several skills.</p>
-<div class="skillBar"><select id="skillJump" aria-label="Choose a skill"></select><select id="matchType" aria-label="Filter by correspondence"><option value="all">All 66 skills</option><option value="direct">Training</option><option value="related">Related motion</option></select><button id="motionTraining" class="btn">Play previews</button></div>
+<p class="skillIntro">Each clip is labeled as training, a source replay or a benchmark replay. The clips illustrate motions. The code index gives the conditions under which each controller was tested.</p>
+<div class="skillBar"><select id="skillJump" aria-label="Choose a skill"></select><select id="matchType" aria-label="Filter by implementation"><option value="all">All 24 skills</option><option value="source">Source matches (16)</option><option value="conditional">Conditional matches (8)</option></select><button id="motionTraining" class="btn">Play previews</button></div>
 <p id="clipSummary" aria-live="polite"></p>
 <div id="videos"></div>
-<div class="row under"><span>Open a skill to compare recordings.</span><button id="moreClips" class="btn"></button></div>
+<div class="row under"><label class="skillBar"><select id="archive" aria-label="All training recordings"><option value="">All 1,697 training recordings by activity</option></select></label><button id="moreClips" class="btn"></button></div>
 <div class="row sub" id="assetCollection"><h3>3D asset collection</h3><a class="btn" href="#footage">Back to skills ↑</a></div>
 <div id="types" role="group" aria-label="Object collections"></div>
 <p id="assetInfo" aria-live="polite"></p>
@@ -152,10 +152,8 @@
 <video id="player" controls muted playsinline></video>
 <div id="trials" hidden><label for="trial">Successful trial</label><select id="trial"></select><span id="steps"></span></div>
 </div>
-<aside id="program" hidden>
-<h4>Task instruction</h4><p id="instruction"></p>
-<a id="taskSource" target="_blank" rel="noopener">View task module ↗</a><h4>Policy excerpt</h4><small id="source"></small><pre id="code"></pre>
-</aside></div>
+</div>
+<p id="instruction" hidden></p>
 <div class="row"><button id="prev">Previous</button><span id="bench"></span><button id="next">Next</button></div>
 </dialog>
 <dialog id="assetDialog" aria-label="3D viewer">
