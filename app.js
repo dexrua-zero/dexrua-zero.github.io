@@ -25,6 +25,13 @@ let queue=[],at=0,stopped=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function watch(items,index,activity=0){
  queue=items;at=(index+items.length)%items.length;
  const skill=items[at];
+ const skillLink=$('#skillSource');
+ skillLink.hidden=!["01", "02", "03", "04", "06", "07", "08", "10", "13", "14", "15", "17", "18", "19", "20", "21", "22", "30", "36", "38", "54", "56", "58", "66"].includes(skill.num);
+ if(!skillLink.hidden)skillLink.href='code.html#'+skill.num;
+ if(skill.runs){
+  const task=Object.keys(dojo).find(key=>dojo[key].id===skill.id);
+  $('#taskSource').href='code.html#'+task;
+ }
  const detail=$('#skillDetail');
  detail.hidden=!skill.activities;
  const item=skill.activities?skill.activities[activity]:skill;

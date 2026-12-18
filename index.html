@@ -16,7 +16,7 @@
 <script src="inventory.js" defer></script>
 <script src="atlas.js" defer></script>
 
-</head>
+<style>.actions{flex-wrap:wrap}#skillSource,#taskSource{display:inline-block;text-decoration:underline;color:var(--teal);margin:0 0 8px}#skillSource[hidden]{display:none}@media(max-width:490px){.actions svg{display:none}.actions a{padding:6px 9px}}</style></head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></symbol>
@@ -44,6 +44,7 @@
 <a class="btn primary" href="https://arxiv.org/html/2612.10606v1" target="_blank" rel="noopener noreferrer" title="arXiv · 2612.10606v1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3l16 18M20 3L4 21M7 2l4 5M17 22l-4-5"/></svg>arXiv</a>
 <a class="btn" href="DexRUA-Zero.pdf" title="DexRUA-Zero manuscript" target="_blank" rel="noopener"><svg><use href="#file"/></svg>PDF</a>
 <a class="btn" href="#simulation"><svg><use href="#film"/></svg>Videos</a>
+<a class="btn" href="code.html">Code</a>
 <a class="btn" href="#citation"><svg><use href="#quote"/></svg>BibTeX</a>
 </div>
 </div>
@@ -107,11 +108,11 @@
 <div id="matrix"></div>
 <a id="seeSkill" href="#footage"></a>
 <p class="note">Each column represents one specification. Darker cells indicate more occurrences. Select a column or drag the slider to change the number included. A task counts as covered when every step matches a specification.</p>
-<p class="note">Coverage measures structural matches across four benchmark catalogs. The robot executes a library of 24 compiled programs. <a href="#results">See execution results</a></p>
+<p class="note">Coverage measures structural matches across four benchmark catalogs. The source review links 24 specifications to archived programs, including eight conditional matches. <a href="#results">See execution results</a></p>
 </section>
 <section id="skills">
 <h2>Training in simulation</h2>
-<p class="lead">Browse 1,697 recordings by skill and explore the objects used in simulation. The paper identifies 66 skill specifications and compiles 24 core programs.</p>
+<p class="lead">Browse 1,697 recordings by skill and explore the objects used in simulation. The <a href="code.html" style="color:var(--teal);text-decoration:underline">code index</a> links 24 of the 66 specifications to archived programs.</p>
 <div class="row sub" id="footage"><h3>Skill training</h3><a class="btn" href="#assetCollection">3D assets ↓</a></div>
 <p class="skillIntro">Explore the 66 specifications in the paper’s appendix. <b>Training</b> shows practice of the named motion. <em>Related motion</em> shows a shared action on a different task. A recording can appear under several skills.</p>
 <div class="skillBar"><select id="skillJump" aria-label="Choose a skill"></select><select id="matchType" aria-label="Filter by correspondence"><option value="all">All 66 skills</option><option value="direct">Training</option><option value="related">Related motion</option></select><button id="motionTraining" class="btn">Play previews</button></div>
@@ -144,7 +145,7 @@
 <footer class="wrap row"><span>* Corresponding author &nbsp; <a href="mailto:shaol@comp.nus.edu.sg">Lin Shao</a></span><a href="#top">Back to top</a></footer>
 <dialog aria-labelledby="caption">
 <div class="row"><h3 id="caption"></h3><button id="close" aria-label="Close video">×</button></div>
-<div id="skillDetail" hidden><p><strong id="matchLabel"></strong> <span id="skillNote"></span></p>
+<div id="skillDetail" hidden><a id="skillSource" target="_blank" rel="noopener">View skill code ↗</a><p><strong id="matchLabel"></strong> <span id="skillNote"></span></p>
 <label>Recorded activity <select id="activity"></select></label></div>
 <div class="playback">
 <div class="screen">
@@ -153,7 +154,7 @@
 </div>
 <aside id="program" hidden>
 <h4>Task instruction</h4><p id="instruction"></p>
-<h4>Policy excerpt</h4><small id="source"></small><pre id="code"></pre>
+<a id="taskSource" target="_blank" rel="noopener">View task module ↗</a><h4>Policy excerpt</h4><small id="source"></small><pre id="code"></pre>
 </aside></div>
 <div class="row"><button id="prev">Previous</button><span id="bench"></span><button id="next">Next</button></div>
 </dialog>

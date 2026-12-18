@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill code | DexRUA-Zero</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="arm.svg">
+<style>
+main{padding:36px 0}h1{font-size:clamp(2.2rem,5vw,4rem)}.intro{text-align:left;padding:0 0 24px}
+.intro p{max-width:760px;margin:14px 0}.reader{display:grid;grid-template-columns:30% minmax(0,1fr);gap:24px}
+#files{display:flex;flex-direction:column;gap:4px;max-height:65vh;overflow:auto}
+#files a{font-size:1rem;padding:7px 10px;border-radius:6px}
+#files a[aria-current],#files a:hover{color:white;background:var(--teal)}
+#filter,#entry{width:100%;font:inherit;background:white;border:1px solid #b7c8ce;border-radius:6px;padding:8px;margin-bottom:14px}
+#path{overflow-wrap:anywhere;color:var(--gray);font-size:1rem}
+#listing{max-height:65vh;margin:12px 0;white-space:pre;overflow:auto;padding:12px;font-size:1rem;line-height:1.55}
+#listing span{display:block;width:max-content;min-width:100%}#listing span:before{content:attr(data-line);display:inline-block;min-width:3em;margin-right:1em;text-align:right;user-select:none;color:#697a82}
+#listing .focus{background:#ffe4ab}#scope{margin:12px 0}main .btn{display:inline-flex}
+@media(max-width:760px){.reader{grid-template-columns:100%}#files{max-height:155px}header .wordmark{font-size:1rem}header .btn{padding:6px 9px}#listing{max-height:55vh}}
+</style>
+<script src="skill-sources.js" defer></script><script src="reader.js" defer></script></head>
+<body><header><div class="wrap mast"><a class="wordmark" href="index.html">← DexRUA-Zero</a>
+<a class="btn primary" href="DexRUA-Zero-Skills.zip" download>Download code ↓</a></div></header>
+<main class="wrap"><div class="intro"><h1>Skill <i>code</i></h1>
+<p>Browse source files for 24 of the 66 specifications and trace 20 Dex-RoboDojo examples to their task modules. Eight skill matches depend on the conditions listed below.</p>
+<p class="note">Research preview · The download includes the index, source files and integration notes. Running a policy requires its original simulator and assets.</p></div>
+<div class="reader"><aside><input id="filter" type="search" placeholder="Find a skill ID or task" aria-label="Find a skill ID or task"><div id="files"></div></aside>
+<article><h3 id="heading"></h3><p id="scope"></p><select aria-label="Source file" id="entry"></select><p id="path"></p><pre id="listing" tabindex="0"></pre></article></div></main></body></html>
