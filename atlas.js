@@ -20,11 +20,12 @@ const matched=Array.from({length:67},(_,n)=>{
 const series=k=>matched.map((r,i)=>[X(i/66),Y(r[k])]);
 const background=grid([0,25,50,75,100],[0,10,20,30,40,50,60,66].map(n=>[n/66,n]),true)+line(series('transition'),orange)+line(series('task'),navy);
 const slider=$('#rank'),matrix=$('#matrix');
-matrix.innerHTML=['RoboUniverse-10K',...sets].map((name,j)=>'<div class="band"><span>'+name+'</span><div class="cells">'+frequencies.map((r,i)=>'<button tabindex="-1" data-rank="'+(i+1)+'" title="'+name+' · Rank '+(i+1)+' · '+r[j]+' occurrences" style="background:'+(r[j]?'rgba(32,84,122,'+(.26+.74*Math.log1p(r[j])/Math.log1p(j?80:7395))+')':'#edf1f5')+'"></button>').join('')+'</div><span class="fraction"></span></div>').join('');
+matrix.innerHTML=['RoboUniverse-10K',...sets].map((name,j)=>'<div class="band"><span>'+name+'</span><div class="cells">'+frequencies.map((r,i)=>'<button tabindex="-1" data-rank="'+(i+1)+'" title="'+name+' · '+inventory[i].num+' '+inventory[i].name+' · '+r[j]+' occurrences" style="background:'+(r[j]?'rgba(32,84,122,'+(.26+.74*Math.log1p(r[j])/Math.log1p(j?80:7395))+')':'#edf1f5')+'"></button>').join('')+'</div><span class="fraction"></span></div>').join('');
 matrix.onclick=e=>{if(e.target.dataset.rank){slider.value=e.target.dataset.rank;updateCoverage()}};
 function updateCoverage(){
  const n=Number(slider.value),r=matched[n],x=X(n/66);
  $('#amount').textContent=n;
+ $('#seeSkill').textContent='View skill '+inventory[n-1].num+' · '+inventory[n-1].name+' →';
  $('#taskTotal').textContent=pct(r.task);$('#stepTotal').textContent=pct(r.transition);
  $('#readout').textContent=sum(r.tasks)+' / 167 tasks · '+sum(r.steps)+' / 649 transitions';
  $('#curve').innerHTML=background+line([[x,22],[x,216]],'#7890a2',1.4)+dot(x,Y(r.task),navy)+dot(x,Y(r.transition),orange);
@@ -36,22 +37,26 @@ $('#curve').onclick=e=>{const p=e.currentTarget.getBoundingClientRect();slider.v
 updateCoverage();
 
 const modelDialog=$('#assetDialog'),moreObjects=$('#expandAssets');
-const categories=['All assets','Furniture','Kitchen','Office','Fixtures & cases','Equipment','Design studies'];
-const order=[0, 70, 102, 3, 80, 5, 16, 88, 2, 101, 4, 21, 107, 12, 15, 44, 50, 32, 7, 41, 47, 111, 34, 23, 29, 46, 38, 17, 58, 51, 135, 125, 159, 177, 129, 100, 117, 147, 166, 176, 200, 174, 205, 226, 233, 130, 242, 164];
-const bins=categories.slice(1,-1).map(c=>objects.map((o,i)=>i).filter(i=>!order.includes(i)&&objects[i][0]===c));
+const categories=['Training assets','Tools & props','Tiny objects','Utensils','Bowls & boxes','Furniture','Kitchen','Office','Fixtures & cases','Equipment','Held-out shapes','Design studies'];
+const order=[0, 331, 248, 323, 3, 272, 326, 320, 262, 254, 341, 325, 70, 102, 80, 5, 265, 286, 246, 271, 280, 258, 16, 88, 2, 101, 4, 21, 107, 12, 15, 44, 50, 32, 7, 41, 47, 111, 34, 23, 29, 46, 38, 17, 58, 51, 135, 125, 159, 177, 129, 100, 117, 147, 166, 176, 200, 174, 205, 226, 233, 130, 242, 164];
+const bins=categories.slice(1,-2).map(c=>objects.map((o,i)=>i).filter(i=>!order.includes(i)&&objects[i][0]===c));
 while(bins.some(b=>b.length))for(const b of bins)if(b.length)order.push(b.shift());
 let chosen=[],cursor=0;
 function inspect(j){
  cursor=(j+chosen.length)%chosen.length;
- const i=chosen[cursor],[type,src]=objects[i];
- $('#objectName').textContent=type==='Design studies'?'Design study · illustrative variant':type+' · 3D model';
+ const i=chosen[cursor],[type,src,name,size,label]=objects[i];
+ $('#joint').hidden=!!size;
+ $('#dimensions').hidden=!size;
+ $('#dimensions').textContent=type==='Tools & props'?'Panda + XHand · source model':size?'Dimensions · '+size:'';
+ $('#related p').textContent=label||'Training clip';
+ $('#objectName').textContent=name?name:type==='Design studies'?'Design study · illustrative variant':type+' · 3D model';
  $('#related').hidden=!src;
  modelDialog.classList.toggle('withFilm',!!src);
  if(!modelDialog.open)modelDialog.showModal();
  sync();trainingSync();
- practice.pause();
- if(src){practice.src='media/'+src+'.mp4';practice.poster='media/'+src+'.jpg';practice.play().catch(()=>{})}
- $('#model').style.backgroundImage='url(media/asset'+i+'.webp)';
+ practice.pause();dropFilm(practice);
+ if(src){film(practice,'media/'+src+'.mp4');still(practice,'media/'+src+'.jpg','poster');practice.play().catch(()=>{})}
+ $('#model').style.backgroundImage='url('+$('#objects img[data-image="media/asset'+i+'.webp"]')?.src+')';
  if(window.displayAsset){window.displayAsset(i);$('#model').style.backgroundImage='none'}
  else if(!$('#viewerCode')){
   const script=document.createElement('script');script.id='viewerCode';script.src='viewer.js';
@@ -59,21 +64,27 @@ function inspect(j){
   document.head.append(script);
  }
 }
-modelDialog.onclose=()=>{practice.pause();sync();trainingSync()};
+modelDialog.onclose=()=>{practice.pause();dropFilm(practice);sync();trainingSync()};
 $('#prior').onclick=()=>inspect(cursor-1);$('#following').onclick=()=>inspect(cursor+1);
 $('#exitModel').onclick=()=>modelDialog.close();
 for(const panel of [modelDialog,dialog])panel.addEventListener('click',e=>{if(e.target!==panel)return;const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()});
 tabs('#types',categories,i=>{
  chosen=i?objects.map((_,k)=>k).filter(k=>objects[k][0]===categories[i]):order;
- $('#study').textContent=i===categories.length-1?'Illustrative variations in shape and color, excluded from experiments.':'Select an object to rotate it and explore its range of motion.';
- const pageSize=mobile.matches?30:48;
+ const notes={
+  'Tiny objects':'Blocks, pegs and balls at seven sizes from 6 to 22 mm. The thumbnails are scaled to fit.',
+  'Held-out shapes':'These 20 shapes were reserved for validation. Select a model to see its dimensions.',
+  'Design studies':'Illustrative variations in shape and color, excluded from experiments.'
+ };
+ $('#assetInfo').textContent=notes[categories[i]]||chosen.length+' models · Select a model to inspect it in 3D.';
+ $('#study').textContent='The film icon marks models with a recorded clip.';
+ const pageSize=mobile.matches?12:18;
  function drawObjects(limit){
   const full=limit>=chosen.length;
   $('#objects').replaceChildren(...chosen.slice(0,limit).map((idx,j)=>{
    const b=document.createElement('button');
-   b.setAttribute('aria-label','Explore '+objects[idx][0]+' model '+(j+1));
-   b.innerHTML='<img loading="lazy" src="media/asset'+idx+'.webp" alt="">'+(objects[idx][1]?icon('film'):'');
-   b.onclick=()=>inspect(j);return b;
+   b.setAttribute('aria-label','Explore '+(objects[idx][2]||objects[idx][0]+' model '+(j+1)));
+   b.innerHTML='<img loading="lazy" data-image="media/asset'+idx+'.webp" alt="">'+(objects[idx][1]?icon('film'):'')+(objects[idx][0]==='Tiny objects'?'<span>'+objects[idx][2]+'</span>':'');
+   setupMedia(b);b.onclick=()=>inspect(j);return b;
   }));
   moreObjects.hidden=chosen.length<=pageSize;
   moreObjects.textContent=full?'Show fewer':'Show more';
@@ -82,36 +93,53 @@ tabs('#types',categories,i=>{
  drawObjects(pageSize);
 });
 let running=!stopped;
-const trainingOrder=[12,0,28,18,6,10,24,7,29,26,15,14,20,3,35,33,11,27];
-const training=[...new Set([...trainingOrder,...practiceFilms.map((_,i)=>i)])].map(i=>({id:practiceFilms[i],set:'Source scene',title:'Simulation training'}));
 const wall=$('#videos');
 function trainingSync(){
  const active=running&&!document.hidden&&!dialog.open&&!modelDialog.open;
  const visible=all('#videos video').filter(v=>{const r=v.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
  for(const v of all('#videos video')){
   if(active&&visible.slice(0,mobile.matches?4:6).includes(v)){
-   if(!v.src)v.src=v.dataset.src;
+   if(!v.src)film(v,v.dataset.src);
    v.muted=true;v.play().catch(()=>{});
   }else v.pause();
  }
  $('#motionTraining').textContent=running?'Pause previews':'Play previews';
 }
 const observer=new IntersectionObserver(trainingSync);
-function renderClips(expanded){
+const activityIndex=new Map(trainingLibrary.map(a=>[a.id,a]));
+const roles={S:'Single hand',B:'Cooperative bimanual',H:'Handover',A:'Stabilizer and actuator'};
+const training=inventory.map(s=>{
+ const activities=s.clips.map(id=>activityIndex.get(id));
+ return {...s,activities,title:s.num+' · '+s.name,match:s.related?'Related motion':'Training'};
+});
+const jump=$('#skillJump'),typeFilter=$('#matchType'),moreSkills=$('#moreClips');
+jump.add(new Option('Find a skill by number or name',''));
+training.forEach(s=>jump.add(new Option(s.title,s.num)));
+function renderSkills(expanded=false){
+ const selected=training.filter(s=>typeFilter.value==='all'||s.related===(typeFilter.value==='related'));
+ const visible=expanded?selected:selected.slice(0,12);
  observer.disconnect();
- wall.replaceChildren(...training.slice(0,expanded?training.length:18).map((m,i)=>{
-  const b=document.createElement('button');
-  b.setAttribute('aria-label','Watch training clip '+(i+1));
-  b.innerHTML='<video muted playsinline loop preload="none" poster="media/'+m.id+'.jpg" data-src="media/'+m.id+'.mp4"></video>'+icon('play');
-  b.onclick=()=>watch(training,i);
+ all('#videos video').forEach(v=>v.pause());
+ wall.replaceChildren(...visible.map((s,index)=>{
+  const b=document.createElement('button'),m=s.activities[0];
+  b.dataset.kind=m.kind;
+  b.dataset.skill=s.num;
+  b.classList.toggle('related',s.related);
+  b.innerHTML='<span class="shot"><video muted playsinline loop preload="none" data-image="media/'+m.id+'.jpg" data-src="media/'+m.id+'.mp4"></video><span class="sid">'+s.num+'</span><span class="badge">'+icon('play')+'</span></span><b>'+s.name+'</b><small>'+s.match+' · '+m.title+'</small>';
+  setupMedia(b);b.onclick=()=>watch(selected,index);
   observer.observe(b);
   return b;
  }));
- $('#moreClips').textContent=expanded?'Show fewer':'Show more';
- $('#moreClips').onclick=()=>{renderClips(!expanded);if(expanded)$('#motionTraining').scrollIntoView({block:'center'})};
+ $('#clipSummary').textContent='Showing '+visible.length+' of '+selected.length+' skills';
+ moreSkills.hidden=selected.length<=12;
+ moreSkills.textContent=expanded?'Show fewer':'Show all '+selected.length+' skills';
+ moreSkills.onclick=()=>{renderSkills(!expanded);if(expanded)$('#footage').scrollIntoView()};
  trainingSync();
 }
-renderClips(false);
+jump.onchange=()=>{if(jump.value)watch(training,Number(jump.value)-1);jump.value=''};
+typeFilter.onchange=()=>renderSkills();
+$('#seeSkill').onclick=e=>{e.preventDefault();watch(training,Number(slider.value)-1)};
+renderSkills();
 $('#motionTraining').onclick=()=>{running=!running;trainingSync()};
 document.addEventListener('visibilitychange',trainingSync);
 new MutationObserver(trainingSync).observe(dialog,{attributes:true,attributeFilter:['open']});

@@ -7,9 +7,13 @@
 <meta name="description" content="A library of 24 reusable skills for zero-shot dexterous manipulation. Explore the paper, simulation videos and results across four benchmarks.">
 <link rel="icon" href="arm.svg">
 <link rel="stylesheet" href="style.css">
+<script src="packs.js" defer></script>
 <script src="coverage.js" defer></script>
 <script src="library.js" defer></script>
+<script src="dojo.js" defer></script>
 <script src="app.js" defer></script>
+<script src="training.js" defer></script>
+<script src="inventory.js" defer></script>
 <script src="atlas.js" defer></script>
 
 </head>
@@ -25,19 +29,19 @@
 <header><div class="wrap mast">
 <a class="wordmark" href="#top"><img src="media/nus.png" alt="National University of Singapore"><span>DexRUA-Zero</span></a>
 <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
-<nav id="nav"><a href="#top">Overview</a><a href="#method">Method</a><a href="#discovery">Discovery</a><a href="#skills">Training</a><a href="#simulation">Benchmarks</a><a href="#results">Results</a><a href="#hardware">Real World</a><a href="#citation">Citation</a></nav>
+<nav id="nav"><a href="#top">Overview</a><a href="#results">Results</a><a href="#simulation">Videos</a><a href="#method">Method</a><a href="#discovery">Discovery</a><a href="#skills">Training</a><a href="#hardware">Real world</a><a href="#citation">Citation</a></nav>
 </div></header>
 <main class="wrap">
 <div class="intro">
 <h1>DexRUA-<i>Zero</i></h1>
-<p class="title">Spanning Dexterous Manipulation via Agent-Explored<br> Skill Bases for Zero-Shot Generalization</p>
+<p class="title">Spanning Dexterous Manipulation via Agent-Explored<br> Skill Bases for <strong>Zero-Shot Generalization</strong></p>
 <div class="authors">
 <span>Yijie Liao<sup>1</sup></span> <span>Tianrun Huang<sup>1</sup></span> <span>Siheng Wang<sup>2</sup></span> <span>Xin Fei<sup>1</sup></span> <span>Miaomiao Dai<sup>3</sup></span> <span>Yuner Zhang<sup>4</sup></span>
 <br><span>Zeyu Xiao<sup>1</sup></span> <span>Yiwen Hou<sup>1</sup></span> <span>Zixuan Liu<sup>1</sup></span> <span>Chongkai Gao<sup>1,5</sup></span> <span>Lin Shao<sup>1,*</sup></span>
 </div>
 <div class="affils"><span><sup>1</sup>National University of Singapore</span> <span><sup>2</sup>RoboScience</span> <span><sup>3</sup>University of Pennsylvania</span> <span><sup>4</sup>Carnegie Mellon University</span> <span><sup>5</sup>Stanford University</span></div>
 <div class="actions">
-<a class="btn primary" href="https://arxiv.org/html/2612.10606v1" target="_blank" rel="noopener noreferrer" title="AgentDexSpan on arXiv · 2612.10606v1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3l16 18M20 3L4 21M7 2l4 5M17 22l-4-5"/></svg>arXiv</a>
+<a class="btn primary" href="https://arxiv.org/html/2612.10606v1" target="_blank" rel="noopener noreferrer" title="arXiv · 2612.10606v1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3l16 18M20 3L4 21M7 2l4 5M17 22l-4-5"/></svg>arXiv</a>
 <a class="btn" href="DexRUA-Zero.pdf" title="DexRUA-Zero manuscript" target="_blank" rel="noopener"><svg><use href="#file"/></svg>PDF</a>
 <a class="btn" href="#simulation"><svg><use href="#film"/></svg>Videos</a>
 <a class="btn" href="#citation"><svg><use href="#quote"/></svg>BibTeX</a>
@@ -47,6 +51,30 @@
 <div id="reel"></div>
 <div class="controls"><button id="motion" aria-label="Pause previews"></button><div id="dots"></div></div>
 </div>
+<section id="results">
+<h2><em>Zero-shot</em> results</h2>
+<p class="lead">The original study evaluates 24 frozen skills across four benchmarks. On Dex-LIBERO-90, it completes <b>70.0%</b> of trials, compared with <b>6.7%</b> for one-shot code generation under matched conditions.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Benchmark</th><th>Tasks</th><th>Skills</th><th>Successes / trials</th><th>Success rate</th></tr></thead>
+<tbody>
+<tr><th>Dex-LIBERO-90</th><td>90</td><td>7</td><td>315 / 450</td><td style="--v:70%">70.0%</td></tr>
+<tr><th>RoboCasa GR-1</th><td>24</td><td>4</td><td>345 / 480</td><td style="--v:71.9%">71.9%</td></tr>
+<tr><th>DexJoCo-XHand, single-hand</th><td>6</td><td>8*</td><td>37 / 60</td><td style="--v:61.7%">61.7%</td></tr>
+<tr><th>DexJoCo-XHand, bimanual</th><td>5</td><td>8*</td><td>31 / 50</td><td style="--v:62%">62.0%</td></tr>
+<tr class="latest"><th>Dex-RoboDojo <small>Left &amp; right XHand</small></th><td>42</td><td>15</td><td>197 / 420</td><td style="--v:46.9%">46.9%</td></tr>
+</tbody></table>
+</div>
+<p class="note">* The eight DexJoCo-XHand skills are counted across both hand settings. The Dex-RoboDojo row shows the December 17, 2026 evaluation with one left and one right XHand. The paper reports 176/420 (41.9%) with 11 skills.</p>
+</section>
+<section id="simulation">
+<h2>Benchmark videos</h2>
+<p class="lead">Choose a benchmark to explore its tasks. Open a Dex-RoboDojo video to switch between successful trials and read the corresponding Python code.</p>
+<div id="filters" role="group" aria-label="Filter videos by benchmark"></div>
+<p id="galleryInfo" aria-live="polite"></p>
+<div id="gallery"></div>
+<button id="more" class="btn">Show more</button>
+</section>
 <section id="method">
 <h2>Method</h2>
 <p class="lead">What do opening a microwave and opening a cupboard have in common? In both cases, the hand must keep contact with a handle while following the arc of a hinge. DexRUA-Zero learns a program for that motion once and reuses it across objects and robots.</p>
@@ -77,47 +105,29 @@
 </div>
 <div class="matrixhead"><h3>Where the skills recur</h3><span id="readout"></span></div>
 <div id="matrix"></div>
+<a id="seeSkill" href="#footage"></a>
 <p class="note">Each column represents one specification. Darker cells indicate more occurrences. Select a column or drag the slider to change the number included. A task counts as covered when every step matches a specification.</p>
 <p class="note">Coverage measures structural matches across four benchmark catalogs. The robot executes a library of 24 compiled programs. <a href="#results">See execution results</a></p>
 </section>
 <section id="skills">
 <h2>Training in simulation</h2>
-<p class="lead">Explore objects with different handles, hinges and joint limits from the simulation library. The film icon marks models with a recorded training clip.</p>
-<div class="row sub"><h3>3D asset collection</h3></div>
+<p class="lead">Browse 1,697 recordings by skill and explore the objects used in simulation. The paper identifies 66 skill specifications and compiles 24 core programs.</p>
+<div class="row sub" id="footage"><h3>Skill training</h3><a class="btn" href="#assetCollection">3D assets ↓</a></div>
+<p class="skillIntro">Explore the 66 specifications in the paper’s appendix. <b>Training</b> shows practice of the named motion. <em>Related motion</em> shows a shared action on a different task. A recording can appear under several skills.</p>
+<div class="skillBar"><select id="skillJump" aria-label="Choose a skill"></select><select id="matchType" aria-label="Filter by correspondence"><option value="all">All 66 skills</option><option value="direct">Training</option><option value="related">Related motion</option></select><button id="motionTraining" class="btn">Play previews</button></div>
+<p id="clipSummary" aria-live="polite"></p>
+<div id="videos"></div>
+<div class="row under"><span>Open a skill to compare recordings.</span><button id="moreClips" class="btn"></button></div>
+<div class="row sub" id="assetCollection"><h3>3D asset collection</h3><a class="btn" href="#footage">Back to skills ↑</a></div>
 <div id="types" role="group" aria-label="Object collections"></div>
+<p id="assetInfo" aria-live="polite"></p>
 <div id="objects"></div>
 <div class="row under"><span id="study">Select an object to rotate it and explore its range of motion.</span><button class="btn" id="expandAssets"></button></div>
-<div class="row sub"><h3>Training footage</h3><button id="motionTraining" class="btn">Play previews</button></div>
-<div id="videos"></div>
-<div class="row under"><span>Selected clips from source scenes</span><button id="moreClips" class="btn"></button></div>
-</section>
-<section id="simulation">
-<h2>Benchmark videos</h2>
-<p class="lead">Explore selected rollouts across four benchmarks. Filter by benchmark or select a video to watch the full rollout.</p>
-<div id="filters" role="group" aria-label="Filter videos by benchmark"></div>
-<div id="gallery"></div>
-<button id="more" class="btn">Show more</button>
-</section>
-<section id="results">
-<h2>Zero-shot results</h2>
-<p class="lead">Each benchmark uses 4 to 11 skills from the same frozen library. On Dex-LIBERO-90, the robot completes 70.0% of trials, compared with 6.7% for one-shot code generation under matched conditions.</p>
-<div class="tablewrap">
-<table>
-<thead><tr><th>Benchmark</th><th>Tasks</th><th>Skills</th><th>Successes / trials</th><th>Success rate</th></tr></thead>
-<tbody>
-<tr><th>Dex-LIBERO-90</th><td>90</td><td>7</td><td>315 / 450</td><td style="--v:70%">70.0%</td></tr>
-<tr><th>RoboCasa GR-1</th><td>24</td><td>4</td><td>345 / 480</td><td style="--v:71.9%">71.9%</td></tr>
-<tr><th>DexJoCo-XHand, single-hand</th><td>6</td><td>8*</td><td>37 / 60</td><td style="--v:61.7%">61.7%</td></tr>
-<tr><th>DexJoCo-XHand, bimanual</th><td>5</td><td>8*</td><td>31 / 50</td><td style="--v:62%">62.0%</td></tr>
-<tr><th>Dex-RoboDojo</th><td>42</td><td>11</td><td>176 / 420</td><td style="--v:41.9%">41.9%</td></tr>
-</tbody></table>
-</div>
-<p class="note">* The eight DexJoCo-XHand skills are counted across both hand settings. Rates reflect all evaluation trials reported in the paper.</p>
 </section>
 <section id="hardware">
 <h2>Real-world deployment</h2>
 <p class="lead">An xArm7 equipped with an XHand completed 43 of 50 randomized trials using five skills compiled in simulation. Each skill was tested ten times without hardware retraining or code changes.</p>
-<div id="slots"></div>
+<div class="hardware-summary"><strong>86%</strong><div><h3>Real-world success rate</h3><p>Object pickup, drawer opening and closing, and hinge opening and closing</p></div></div>
 </section>
 <section id="citation">
 <div class="row"><h2>Citation</h2><button class="btn" id="copy" aria-live="polite">Copy BibTeX</button></div>
@@ -130,12 +140,21 @@
   year = {2026},
   note = {Manuscript}
 }</pre>
-</section>
-</main>
+</section></main>
 <footer class="wrap row"><span>* Corresponding author &nbsp; <a href="mailto:shaol@comp.nus.edu.sg">Lin Shao</a></span><a href="#top">Back to top</a></footer>
 <dialog aria-labelledby="caption">
 <div class="row"><h3 id="caption"></h3><button id="close" aria-label="Close video">×</button></div>
+<div id="skillDetail" hidden><p><strong id="matchLabel"></strong> <span id="skillNote"></span></p>
+<label>Recorded activity <select id="activity"></select></label></div>
+<div class="playback">
+<div class="screen">
 <video id="player" controls muted playsinline></video>
+<div id="trials" hidden><label for="trial">Successful trial</label><select id="trial"></select><span id="steps"></span></div>
+</div>
+<aside id="program" hidden>
+<h4>Task instruction</h4><p id="instruction"></p>
+<h4>Policy excerpt</h4><small id="source"></small><pre id="code"></pre>
+</aside></div>
 <div class="row"><button id="prev">Previous</button><span id="bench"></span><button id="next">Next</button></div>
 </dialog>
 <dialog id="assetDialog" aria-label="3D viewer">
@@ -143,7 +162,7 @@
 <div class="inspect">
 <div><div id="model"><canvas tabindex="0" aria-label="Drag or use the arrow keys to rotate"></canvas>
 <span>Drag to rotate</span><div class="zoom"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div></div>
-<label class="row">Joint travel <input type="range" min="0" max="100" value="40" id="travel"><output for="travel">40%</output></label></div>
+<p id="dimensions" hidden></p><label class="row" id="joint">Joint travel <input type="range" min="0" max="100" value="40" id="travel"><output for="travel">40%</output></label></div>
 <div id="related"><video controls playsinline muted loop id="practice"></video><p>Training clip</p></div>
 </div>
 <div class="row"><button id="prior">Previous</button><button id="following">Next</button></div>
