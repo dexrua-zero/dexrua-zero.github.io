@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DexRUA-Zero | Spanning Dexterous Manipulation</title>
-<meta name="description" content="A library of 24 reusable skills for zero-shot dexterous manipulation. Explore the paper, simulation videos and results across four benchmarks.">
+<meta name="description" content="A library of 24 reusable skills for zero-shot dexterous manipulation. Explore the paper, real-world demonstrations and simulation results across four benchmarks.">
 <link rel="icon" href="arm.svg">
 <link rel="stylesheet" href="style.css">
 <script src="packs.js" defer></script>
@@ -41,9 +41,10 @@
 </div>
 <div class="affils"><span><sup>1</sup>National University of Singapore</span> <span><sup>2</sup>RoboScience</span> <span><sup>3</sup>University of Pennsylvania</span> <span><sup>4</sup>Carnegie Mellon University</span> <span><sup>5</sup>Stanford University</span></div>
 <div class="actions">
-<a class="btn primary" href="https://arxiv.org/html/2612.10606v1" target="_blank" rel="noopener noreferrer" title="arXiv · 2612.10606v1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3l16 18M20 3L4 21M7 2l4 5M17 22l-4-5"/></svg>arXiv</a>
+<a class="btn primary" href="https://arxiv.org/abs/2612.10606" target="_blank" rel="noopener noreferrer" title="arXiv · 2612.10606"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3l16 18M20 3L4 21M7 2l4 5M17 22l-4-5"/></svg>arXiv</a>
 <a class="btn" href="DexRUA-Zero.pdf" title="DexRUA-Zero manuscript" target="_blank" rel="noopener"><svg><use href="#file"/></svg>PDF</a>
-<a class="btn" href="#simulation"><svg><use href="#film"/></svg>Videos</a>
+<a class="btn" href="#simulation"><svg><use href="#film"/></svg>Simulation</a>
+<a class="btn" href="#hardware"><svg aria-hidden="true"><use href="#play"/></svg>Real robot</a>
 <a class="btn" href="code.html">Code</a>
 <a class="btn" href="#citation"><svg><use href="#quote"/></svg>BibTeX</a>
 </div>
@@ -129,17 +130,47 @@
 <h2>Real-world deployment</h2>
 <p class="lead">An xArm7 equipped with an XHand completed 43 of 50 randomized trials using five skills compiled in simulation. Each skill was tested ten times without hardware retraining or code changes.</p>
 <div class="hardware-summary"><strong>86%</strong><div><h3>Real-world success rate</h3><p>Object pickup, drawer opening and closing, and hinge opening and closing</p></div></div>
+<div class="robot-clips">
+<figure>
+<video controls playsinline muted preload="metadata" poster="media/real/open-door.jpg" aria-labelledby="open-door-title" src="media/real/open-door.mp4">
+<a href="media/real/open-door.mp4">Open the cabinet door</a>
+</video>
+<figcaption id="open-door-title">Open the cabinet door</figcaption>
+</figure>
+<figure>
+<video controls playsinline muted preload="metadata" poster="media/real/close-door.jpg" aria-labelledby="close-door-title" src="media/real/close-door.mp4">
+<a href="media/real/close-door.mp4">Close the cabinet door</a>
+</video>
+<figcaption id="close-door-title">Close the cabinet door</figcaption>
+</figure>
+<figure>
+<video controls playsinline muted preload="metadata" poster="media/real/open-drawer.jpg" aria-labelledby="open-drawer-title" src="media/real/open-drawer.mp4">
+<a href="media/real/open-drawer.mp4">Open the drawer</a>
+</video>
+<figcaption id="open-drawer-title">Open the drawer</figcaption>
+</figure>
+<figure>
+<video controls playsinline muted preload="metadata" poster="media/real/close-drawer.jpg" aria-labelledby="close-drawer-title" src="media/real/close-drawer.mp4">
+<a href="media/real/close-drawer.mp4">Close the drawer</a>
+</video>
+<figcaption id="close-drawer-title">Close the drawer</figcaption>
+</figure>
+</div>
+<p class="note">Each clip shows one continuous trial. The arm approaches at 4×–8× speed, slows to 2× and finishes at real speed (1×).</p>
 </section>
 <section id="citation">
 <div class="row"><h2>Citation</h2><button class="btn" id="copy" aria-live="polite">Copy BibTeX</button></div>
-<pre id="bib">@unpublished{liao2026dexruazero,
+<pre id="bib">@misc{liao2026dexruazero,
   title = {{DexRUA-Zero}: Spanning Dexterous Manipulation via Agent-Explored
            Skill Bases for Zero-Shot Generalization},
   author = {Yijie Liao and Tianrun Huang and Siheng Wang and Xin Fei and
             Miaomiao Dai and Yuner Zhang and Zeyu Xiao and Yiwen Hou and
             Zixuan Liu and Chongkai Gao and Lin Shao},
   year = {2026},
-  note = {Manuscript}
+  eprint = {2612.10606},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.10606}
 }</pre>
 </section></main>
 <footer class="wrap row"><span>* Corresponding author &nbsp; <a href="mailto:shaol@comp.nus.edu.sg">Lin Shao</a></span><a href="#top">Back to top</a></footer>
